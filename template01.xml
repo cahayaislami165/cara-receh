@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><data:blog.pageTitle/></title>
+  <style type="text/css">
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;color:#000;background:#fff;}
+    body{line-height:1.6;}
+    
+    /* HEADER POLOS PUTIH */
+    .header{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid #eee;position:relative;background:#fff !important;}
+    .header-left{display:flex;align-items:center;gap:15px;}
+    .menu-toggle{font-size:22px;cursor:pointer;background:none;border:none;}
+    .site-title{font-size:20px;font-weight:bold;text-decoration:none;}
+    .header-labels{display:flex;gap:10px;}
+    .header-labels a{text-decoration:none;font-size:14px;padding:4px 8px;border:1px solid #ddd;border-radius:3px;}
+    
+    /* MENU LABEL GESER DI BAWAH (MOBILE) */
+    .mobile-labels{display:none;padding:10px 20px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #eee;}
+    .mobile-labels a{display:inline-block;margin-right:10px;text-decoration:none;font-size:14px;}
+
+    /* AREA HERO / UNGGULAN */
+    .hero{padding:30px 20px;border-bottom:1px solid #eee;}
+    .hero h2{font-size:24px;margin-bottom:10px;}
+
+    /* TATA LETAK 2 KOLOM */
+    .container{max-width:1200px;margin:0 auto;padding:20px;display:grid;grid-template-columns:2fr 1fr;gap:30px;}
+    .post-item{border:1px solid #ddd;padding:20px;margin-bottom:20px;border-radius:5px;}
+    .sidebar-widget{border:1px solid #ddd;padding:15px;margin-bottom:20px;border-radius:5px;}
+
+    /* FOOTER PENUH + SOSMED */
+    .footer{border-top:1px solid #eee;padding:20px;text-align:center;}
+    .social-links{display:flex;justify-content:center;gap:15px;margin-top:10px;}
+    .social-links a{font-size:18px;text-decoration:none;}
+
+    /* RESPONSIF HP */
+    @media(max-width:768px){
+      .header-labels{display:none;}
+      .mobile-labels{display:block;}
+      .container{grid-template-columns:1fr;}
+    }
+  </style>
+  <b:skin><![CDATA[/* Warna dasar: Hitam & Putih Saja */
+  body { background: #ffffff; color: #000000; }
+  ]]></b:skin>
+</head>
+<body>
+
+<!-- HEADER - BLOK WIDGET -->
+<b:section id='header' class='header' maxwidgets='3' showaddelement='yes'>
+  <b:widget id='Header1' title='Judul Situs' type='Header'/>
+  <b:widget id='Menu1' title='Menu Hamburger' type='Menu'/>
+  <b:widget id='LabelAtas' title='Label Desktop' type='Label'/>
+</b:section>
+
+<!-- MENU LABEL GESER (KHUSUS HP) -->
+<div class="mobile-labels">
+  <b:section id='mobileLabels' maxwidgets='1' showaddelement='yes'>
+    <b:widget id='LabelBawah' title='Label Mobile' type='Label'/>
+  </b:section>
+</div>
+
+<!-- AREA HERO / FEATURED POST -->
+<div class="hero">
+  <b:section id='hero' maxwidgets='2' showaddelement='yes'>
+    <b:widget id='FeaturedPost1' title='Post Unggulan' type='FeaturedPost'/>
+  </b:section>
+</div>
+
+<!-- KONTEN UTAMA + SIDEBAR -->
+<div class="container">
+  <main class="main-content">
+    <b:section id='main' class='main' maxwidgets='10' showaddelement='yes'>
+      <b:widget id='Blog1' title='Daftar Postingan' type='Blog'/>
+    </b:section>
+  </main>
+
+  <aside class="sidebar">
+    <b:section id='sidebar' class='sidebar' maxwidgets='10' showaddelement='yes'>
+      <b:widget id='HTML1' title='Widget Sidebar' type='HTML'/>
+    </b:section>
+  </aside>
+</div>
+
+<!-- FOOTER + SOSIAL MEDIA -->
+<footer class="footer">
+  <b:section id='footer' maxwidgets='2' showaddelement='yes'>
+    <b:widget id='HTML2' title='Ikon Sosmed' type='HTML'>
+      <b:includable id='main'>
+        <div class="social-links">
+          <a href='#'>FB</a>
+          <a href='#'>IG</a>
+          <a href='#'>YT</a>
+        </div>
+      </b:includable>
+    </b:widget>
+  </b:section>
+  <p>© 2026 Cahaya Islami - Cara Receh</p>
+</footer>
+
+</body>
+</html>
